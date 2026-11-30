@@ -61,6 +61,7 @@
             padding: 16px;
             margin-top: 20px;
             white-space: pre-wrap;
+            overflow: auto;
         }
 
         select {
@@ -70,7 +71,7 @@
             border-radius: 8px;
             padding: 10px 12px;
             font-size: 16px;
-            margin-top: 12px;
+            margin-top: 0;
             cursor: pointer;
         }
 
@@ -78,13 +79,32 @@
             outline: none;
             border-color: #3b82f6;
         }
+
+        .btn {
+            background-color: #2a4a7f;
+        }
+
+        .clear:hover {
+            background-color: #3a5f9f;
+        }
+
+        #copy-button {
+            float: right;
+        }
+
+        .counter {
+            text-align: right;
+            font-size: 14px;
+            margin: 0;
+        }
     </style>
 </head>
 <body>
     <div class="card">
         <h1>AI Text Summarizer</h1>
         <form method="POST" id="summary-form">
-            <textarea name="user_text" rows="10" cols="60" maxlength="1001" required placeholder="Paste your text here.">{{ user_text }}</textarea>
+            <textarea id="user-text" name="user_text" rows="10" cols="60" maxlength="1000" required placeholder="Paste your text here.">{{ user_text }}</textarea>
+            <p class="counter" id="counter">0 / 1000</p>
             <br>
             <select name="length">
                 <option value="short" {% if length == "short" %}selected{% endif %}>Short</option>
@@ -93,9 +113,13 @@
             </select>
             <br>
             <button type="submit" id="summarize-button">Summarize</button>
+            <button type="button" id="clear-button" class="btn">Clear</button>
         </form>
         {% if result %}
-        <div class="result">{{ result }}</div>
+        <div class="result" id="result-box">
+            <div id="result-text">{{ result }}</div>
+            <button type="button" id="copy-button" class="btn">Copy</button>
+        </div>
         {% endif %}
     </div>
 
@@ -103,11 +127,42 @@
 <script>
         const form = document.getElementById("summary-form");
         const button = document.getElementById("summarize-button");
+        const textarea = document.getElementById("user-text");
+        const counter = document.getElementById("counter");
+        const clearButton = document.getElementById("clear-button");
+        const copyButton = document.getElementById("copy-button");
 
         form.addEventListener("submit", function() {
             button.textContent = "summarizing...";
             button.disabled = true;
         });
+
+        function updateCounter() {
+            counter.textContent = textarea.value.length + " / 1000";
+        }
+
+        textarea.addEventListener("input", updateCounter);
+        updateCounter();
+
+        clearButton.addEventListener("click", function() {
+            textarea.value = "";
+            updateCounter();
+            const box = document.getElementById("result-box");
+            if (box) {
+                box.remove();
+            }
+        });
+
+        if (copyButton) {
+            copyButton.addEventListener("click", function() {
+                const text = document.getElementById("result-text").textContent.trim();
+                navigator.clipboard.writeText(text);
+                copyButton.textContent = "Copied!";
+                setTimeout(function() {
+                    copyButton.textContent = "Copy";
+                }, 2000);
+            });
+        }
 </script>
 </body>
 </html>
