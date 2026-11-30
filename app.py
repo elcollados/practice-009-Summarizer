@@ -26,14 +26,14 @@ def summarize(text, length):
     try:
         response = client.models.generate_content(
            model="gemini-3.5-flash-lite",
-           contents="Summarize this in " + length + ":\n\n" + text,
+           contents="Summarize this in " + length + ". Reply with the summary only:\n\n" + text,
         )
         if response.text is None:
             return "No summary came back. Try again."
         return response.text
     except Exception as error:
-       print("Gemini error: "+ error)
-       return "Somthing went wrong. Please try again."
+       print("Gemini error: ", error)
+       return "Something went wrong. Please try again."
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -43,7 +43,7 @@ def home():
     user_text = ""
     length = "medium"
     if request.method == "POST":
-        user_text = request.form["user_text"].strip().replace("\r\n", "\n")
+        user_text = request.form.get("user_text", "").strip().replace("\r\n", "\n")
         length = request.form.get("length", "medium")
         if length not in LENGTHS:
             length = "medium"
@@ -65,4 +65,4 @@ def too_many_requests(error):
     ), 429
 
 if __name__ == "__main__":
-   app.run(debug=os.environ.get("FLASK_DEBUG") == True)
+   app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
