@@ -1,3 +1,5 @@
 flask
+Flask-Limiter
+python-dotenv
 google-genai
 gunicorn

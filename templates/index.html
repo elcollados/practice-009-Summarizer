@@ -1,6 +1,8 @@
 <!DOCTYPE html> 
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Text Summarizer</title>
     <style>
         body {
@@ -58,6 +60,7 @@
             border-radius: 8px;
             padding: 16px;
             margin-top: 20px;
+            white-space: pre-wrap;
         }
 
         select {
@@ -81,12 +84,12 @@
     <div class="card">
         <h1>AI Text Summarizer</h1>
         <form method="POST" id="summary-form">
-            <textarea name="user_text" rows="10" cols="60">{{ user_text }}</textarea>
+            <textarea name="user_text" rows="10" cols="60" maxlength="1001" required placeholder="Paste your text here.">{{ user_text }}</textarea>
             <br>
             <select name="length">
-                <option value="1 sentence" {% if length == "1 sentence" %}selected{% endif %}>Short</option>
-                <option value="3 sentence" {% if length == "3 sentence" %}selected{% endif %}>Medium</option>
-                <option value="6 sentence" {% if length == "6 sentence" %}selected{% endif %}>Long</option>
+                <option value="short" {% if length == "short" %}selected{% endif %}>Short</option>
+                <option value="medium" {% if length == "medium" %}selected{% endif %}>Medium</option>
+                <option value="long" {% if length == "long" %}selected{% endif %}>Long</option>
             </select>
             <br>
             <button type="submit" id="summarize-button">Summarize</button>
