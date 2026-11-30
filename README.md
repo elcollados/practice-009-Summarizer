@@ -2,6 +2,8 @@
 
 A web app that summarize long text into 3 sentences using AI.
 
+link: https://practice-009-summarizer.onrender.com/
+
 ## Tools
 -Python
 -Flask
@@ -9,5 +11,6 @@ A web app that summarize long text into 3 sentences using AI.
 -HTML
 -Render
 
-## Live
-https://practice-009-summarizer.onrender.com/
+## Status
+
+Not finished
